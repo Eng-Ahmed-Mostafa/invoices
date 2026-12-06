@@ -24,10 +24,7 @@ class Invoice extends Model
         'due_date' => 'date',
     ];
 
-<<<<<<< HEAD
-=======
 
->>>>>>> Edit
     // public function cart() {
     //     return $this->belongsTo(Cart::class);
     // }
