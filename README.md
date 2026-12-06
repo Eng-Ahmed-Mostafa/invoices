@@ -1,47 +1,57 @@
-# Invoices App
+# Invoices
 
-Invoices App is a simple and efficient web application designed for managing invoices in an organized way. The system allows you to manage clients, products, and carts, enabling you to add products to a cart and generate invoices easily. It provides a clear interface for creating, viewing, updating, and deleting invoices, all built with Laravel to ensure strong performance, clean structure, and easy scalability.
+A Laravel web app for managing clients, products and invoices from an admin dashboard. Admins create invoices for clients, add products as line items, search and filter the list, and export invoices to PDF.
 
-## tecnices
-- Authentication: register, login, logout
-- Validation: email and password
-- Password Security: hashed passwords
-- Email Verification: using Gmail
-- Clients Management: CRUD operations on invoices, carts, and products
-- Multiple Clients: a user can create and manage multiple clients
-- User Scope: users can only access invoices, carts, and clients they created
-- Soft Delete: safely remove records without permanent deletion
-- PDF Generation: export invoices as PDF by use jsPDF
+## Features
 
-## Install
+- Authentication with laravel/ui (login and registration), with two roles: admin and user.
+- Admin-only dashboard for clients, products and invoices.
+- Invoice create and edit pages with line items, plus an AJAX search on the invoice list.
+- PDF export of invoices on the server with barryvdh/laravel-dompdf. The invoice details page also has a client-side export script (html2canvas and jsPDF).
+- Soft deletes on clients, invoices, invoice items and products.
+- Product slugs through a HashSlug trait used as the route key.
+- Repository pattern for data access, bound in the repository service provider.
+- Seeders for clients, products, invoices and users.
 
-To install follow these steps
+## Tech stack
 
-``` 
-git clone -b main https://github.com/Eng-Ahmed-Mostafa/invoices.git
+- PHP 8.2+ and Laravel 11.31
+- barryvdh/laravel-dompdf 3.x
+- laravel/ui 4.x with Bootstrap 5
+- Vite 6 and Sass
+- jQuery for the AJAX search
+- SQLite by default, `MAIL_MAILER=log` in the example env
+
+## Getting started
+
+```bash
+git clone https://github.com/Eng-Ahmed-Mostafa/invoices.git
 cd invoices
 composer install
-npm install && npm run dev
-php artisan key:generate
+npm install
 cp .env.example .env
-php artisan migrate
-```
-
-You should copy the following variables into your `.env` file to enable mail services:
-
-```
-MAIL_MAILER=smtp
-MAIL_HOST=smtp.gmail.com
-MAIL_PORT=587
-MAIL_USERNAME=
-MAIL_PASSWORD=
-MAIL_ENCRYPTION=tls
-MAIL_FROM_ADDRESS=
-MAIL_FROM_NAME="${APP_NAME}"
-```
-
-To run app 
-
-```
+php artisan key:generate
+php artisan migrate --seed
+npm run dev
 php artisan serve
 ```
+
+Then open http://127.0.0.1:8000. Make sure the SQLite database file exists (`database/database.sqlite`) or change the database settings in `.env`.
+
+## Project structure
+
+- `app/Models`: Client, Invoice, InvoiceItem, Product, User
+- `app/Http/Controllers/Dashboard`: dashboard controllers, including invoices
+- `app/Http/Requests`: form requests
+- `app/Repositories` and the repository provider: data access layer
+- `resources/views/dashboard`: Blade views for clients, products and invoices
+- `database/migrations` and `database/seeders`
+
+## Notes
+
+- Email verification is not active: `MustVerifyEmail` is commented out in the User model.
+- The original invoices migration still has a `cart_id` column, and a later migration removes it and adds `client_id`. Run all migrations in order.
+
+## License
+
+Laravel is open-sourced software licensed under the MIT license.
