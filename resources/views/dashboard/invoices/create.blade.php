@@ -3,15 +3,11 @@
 @section('content')
     <h1 class="text-center fw-bold fs-1">Create Invoice</h1>
     <hr class="my-4">
-<<<<<<< HEAD
-
-=======
     @if (session('warning'))
         <div class="alert alert-warning">
             {{ session('warning') }}
         </div>
     @endif
->>>>>>> Edit
     <form id="invoiceForm" action="{{ route('dashboard.invoices.store') }}" method="POST">
         @csrf
         <div class="row g-3 mb-3">
@@ -24,24 +20,6 @@
                 @enderror
             </div>
             <div class="col">
-<<<<<<< HEAD
-                <label for="time">Invoice Time</label>
-                <input class="form-control" type="date" name="invoice_date" id="">
-                @error('invoice_date')
-                    <p class="text-danger">{{ $message }}</p>
-                @enderror
-            </div>
-        </div>
-        <div class="row g-3 mb-3">
-            <div class="col">
-                <label for="time">Due Time</label>
-                <input class="form-control" type="date" name="due_date" id="">
-                @error('due_time')
-                    <p class="text-danger">{{ $message }}</p>
-                @enderror
-            </div>
-            <div class="col">
-=======
                 <label for="time">Invoice Date</label>
                 <input class="form-control" type="date" name="invoice_date" id="">
                 @error('invoice_date')
@@ -58,7 +36,6 @@
                 @enderror
             </div>
             <div class="col">
->>>>>>> Edit
                 <label for="time">Client</label>
                 <select class="form-control" name="client_id" id="">
                     <option value="">Select Client</option>
@@ -71,22 +48,6 @@
                 @enderror
             </div>
         </div>
-<<<<<<< HEAD
-        <div class="row g-3 mb-3">
-            <div class="col">
-                <label for="time">Total</label>
-                <input id="totalAmount" type="text" name="total_amount" id="" readonly class="form-control">
-                @error('total_amount')
-                    <p class="text-danger">{{ $message }}</p>
-                @enderror
-            </div>
-        </div>
-        <div class="table-responsive">
-            <div id="productsWrapper">
-                @include('dashboard.invoices.data')
-            </div>
-
-=======
         
         <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addProductModal">Add Product
             +</button>
@@ -117,16 +78,11 @@
             <div id="totalAmount" class="col">
                 Total: $<span>00</span>
             </div>
->>>>>>> Edit
         </div>
 
         <input type="hidden" name="products_json" id="products_json">
         <button type="submit" class="btn btn-primary mt-3">Add</button>
     </form>
-<<<<<<< HEAD
-@endsection
-
-=======
     {{-- Modal Add Product --}}
     <div class="modal fade" id="addProductModal" aria-hidden="true" aria-labelledby="exampleModalToggleLabel" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
@@ -185,103 +141,11 @@
 @endsection
 
 
->>>>>>> Edit
 @push('scripts')
     <script>
         $(document).ready(function() {
             let selectedProducts = {};
 
-<<<<<<< HEAD
-            // when change checkbox
-            $(document).on('change', '.product-checkbox', function() {
-                const id = $(this).data('id');
-                const price = Number($(this).data('price'));
-                const qtyInput = $('.product-qty[data-id="' + id + '"]'); 
-
-                if ($(this).is(':checked')) {
-                    const qty = Number(qtyInput.val());
-                    selectedProducts[id] = {
-                        quantity: qty,
-                        price: price
-                    };
-                } else {
-                    delete selectedProducts[id];
-                }
-
-                $('#totalAmount').val(calculateTotal());
-            });
-
-            // when change qty
-            $(document).on('change', '.product-qty', function() {
-                const id = $(this).data('id');
-                const qty = Number($(this).val());
-
-                if (selectedProducts[id]) {
-                    selectedProducts[id].quantity = qty;
-                }
-
-                $('#totalAmount').val(calculateTotal());
-            });
-
-            // calculate total amount
-            function calculateTotal() {
-                let total = 0;
-                for (let id in selectedProducts) {
-                    // console.log(id);
-                    
-                    total += selectedProducts[id].price * selectedProducts[id].quantity;
-                }
-                return total.toFixed(2);
-            }
-
-            // save data on form submit
-            $('#invoiceForm').submit(function(e) {
-                if (Object.keys(selectedProducts).length === 0) {
-                    e.preventDefault();
-                    alert('Please select at least one product.');
-                    return false;
-                }
-
-                let products = [];
-                for (let id in selectedProducts) {
-                    products.push({
-                        product_id: Number(id),
-                        quantity: selectedProducts[id].quantity
-                    });
-                }
-
-                $('#products_json').val(JSON.stringify(products));
-            });
-
-            // change pagination
-            $(document).on('click', '.pagination a', function(e) {
-                e.preventDefault();
-                fetch_data($(this).attr('href'));
-            });
-
-            function fetch_data(url) {
-
-                $.ajax({
-                    method: "GET",
-                    url: url,
-                    dataType: "html",
-                    success: function(data) {
-                        $('#productsWrapper').html(data);
-
-                        for (let id in selectedProducts) {
-                            const checkbox = $('.product-checkbox[data-id="' + id + '"]');
-                            const qtyInput = $('.product-qty[data-id="' + id + '"]');
-
-                            if (checkbox.length) {
-                                checkbox.prop('checked', true);
-                                qtyInput.val(selectedProducts[id].quantity);
-                            }
-                        }
-
-                        $('#totalAmount').val(calculateTotal());
-                    }
-                });
-=======
             // choose product and display main price
             $(document).on('change keyup', '#productSelect', function() {
                 let value = $(this).val();
@@ -405,7 +269,6 @@
                     total += price * quantity;
                 }
                 $('#totalAmount span').html(total.toFixed(2));
->>>>>>> Edit
             }
         });
     </script>
